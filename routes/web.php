@@ -52,15 +52,3 @@ Route::put('/profile/name', [ProfileController::class, 'updateName'])
 Route::post('/profile/upload', [ProfileController::class, 'upload'])
     ->middleware('auth')
     ->name('profile.upload');
-
-//THEME TOGGLER
-Route::post('/theme-toggle', function () {
-    $current = session('theme', 'light');
-
-    session([
-        'theme' => $current === 'dark' ? 'light' : 'dark'
-    ]);
-
-    return back();
-})->name('theme.toggle');
-    

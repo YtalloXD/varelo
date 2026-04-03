@@ -6,7 +6,8 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
         "Noto Color Emoji";
 
@@ -24,52 +25,62 @@
     }
 }
 
+/* Global theme tokens (light + dark) */
+html[data-theme="lofi"] {
+    color-scheme: light;
+    --text-12: var(--color-base-content);
+    --text-10: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+    --link: var(--color-primary);
+    --link-hover: color-mix(in oklab, var(--color-primary) 85%, black);
+    --border: 1px;
+    --border-color-soft: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+    --radius-xs: 3px;
+    --radius-sm: 5px;
+    --radius-field: 8px;
+    --radius-box: 10px;
+    --radius-selector: var(--radius-sm);
+    --radius-field: var(--radius-field);
+    --radius-box: var(--radius-box);
+    --depth: 1;
+    --noise: 0;
+    --surface-input: var(--color-base-100);
+    --ghost-hover-bg: color-mix(in oklab, var(--color-base-content) 8%, transparent);
+}
 
-/* CHIRPER CUSTOM LARAVEL THEME */
-:root:has(input.theme-controller[value=laravelChirper]:checked),
-[data-theme="laravelChirper"] {
-  color-scheme: light;
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-base-50: #0f1115;
+    --color-base-100: #151821;
+    --color-base-200: #1c202a;
+    --color-base-300: #252b37;
+    --color-base-content: #e6e9ef;
 
-  /* Canvas + text (neutral / cooler beige balance) */
-  --color-base-50:  #fafafa;  /* almost pure white, very faint gray */
-  --color-base-100: #f7f7f8;  /* neutral canvas */
-  --color-base-200: #ededee;  /* light neutral gray (still contrasty w/ border) */
-  --color-base-300: #e0e1e3;  /* mid gray, cooler but not blue */
-  --color-base-content: #1a1a1c; /* neutral dark, softer than #111113 */
+    --text-12: var(--color-base-content);
+    --text-10: color-mix(in oklab, var(--color-base-content) 70%, transparent);
 
-  /* Text tones */
-  --text-12: var(--color-base-content);
-  --text-10: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+    --color-primary: #7aa2f7;
+    --color-primary-content: #10131a;
+    --color-secondary: #2f3a4c;
+    --color-secondary-content: #e6e9ef;
+    --link: #8eb1ff;
+    --link-hover: #b3c9ff;
 
-  /* Brand / actions */
-  --color-primary: #5580d2;            /* cooler button blue */
-  --color-primary-content: #ffffff;
-  --color-secondary: #2f3136;          /* neutral charcoal */
-  --color-secondary-content: #ffffff;
-  --link: #5580d2;
-  --link-hover: color-mix(in oklab, #5580d2 80%, black);
-
-  /* Borders / elevation */
-  --border: 1px;
-  --border-color-soft: rgba(0, 0, 0, 0.08); /* slightly stronger for visibility */
-
-  /* Radii + misc */
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-field: 8px;
-  --radius-box: 10px;
-
-  --radius-selector: var(--radius-sm);
-  --radius-field: var(--radius-field);
-  --radius-box: var(--radius-box);
-
-  --depth: 1;
-  --noise: 0;
+    --border: 1px;
+    --border-color-soft: rgba(255, 255, 255, 0.12);
+    --radius-xs: 3px;
+    --radius-sm: 5px;
+    --radius-field: 8px;
+    --radius-box: 10px;
+    --radius-selector: var(--radius-sm);
+    --depth: 1;
+    --noise: 0;
+    --surface-input: #1b1f2a;
+    --ghost-hover-bg: rgba(255, 255, 255, 0.08);
 }
 
 /* Page background & base text */
-html[data-theme="laravelChirper"],
-:root:has(input.theme-controller[value=laravelChirper]:checked) body {
+html[data-theme="lofi"] body,
+html[data-theme="dark"] body {
     color: var(--text-12);
 }
 
@@ -99,7 +110,7 @@ html[data-theme="laravelChirper"],
 }
 
 :where(.card .card-body) {
-    padding: .875rem .875rem 1.125rem;
+    padding: 0.875rem 0.875rem 1.125rem;
 }
 
 /* a hair more breathing room */
@@ -108,21 +119,22 @@ html[data-theme="laravelChirper"],
 :where(.input, .textarea) {
     border-radius: var(--radius-field);
     border: var(--border) solid var(--border-color-soft);
-    background: #fff;
+    background: var(--surface-input);
 }
 
 /* reduce default textarea padding a touch */
 :where(.textarea) {
-    padding: .625rem .75rem;
+    padding: 0.625rem 0.75rem;
 }
 
 /* inside cards, a hair tighter */
 .card :where(.textarea) {
-    padding: .5625rem .75rem;
+    padding: 0.5625rem 0.75rem;
 }
 
 :where(.input:focus, .textarea:focus) {
-    outline: 2px solid color-mix(in oklab, var(--color-primary) 25%, transparent);
+    outline: 2px solid
+        color-mix(in oklab, var(--color-primary) 25%, transparent);
     outline-offset: 2px;
 }
 
@@ -176,20 +188,20 @@ a:hover {
 
 :where(.btn-ghost:hover),
 :where(a.btn-ghost:hover) {
-    background: rgba(0, 0, 0, 0.03);
+    background: var(--ghost-hover-bg);
 }
 
 :where(.btn-sm) {
     height: 2rem;
     min-height: 2rem;
-    padding-inline: .75rem;
+    padding-inline: 0.75rem;
 }
 
 :where(.btn-xs) {
     height: 1.5rem;
     min-height: 1.5rem;
-    padding-inline: .5rem;
-    font-size: .75rem;
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
 }
 
 /* Toast-only success color */
@@ -258,21 +270,18 @@ a.btn-ghost:hover {
 /* 2) Auth inputs full width inside cards/labels */
 .card .input,
 .card .textarea,
-.floating-label>input,
-.floating-label>.input,
-.floating-label>.textarea {
+.floating-label > input,
+.floating-label > .input,
+.floating-label > .textarea {
     width: 100%;
 }
 
 /* 3) Slightly rounder cards & fields*/
-:root:has(input.theme-controller[value=laravelChirper]:checked),
-[data-theme="laravelChirper"] {
+html[data-theme="lofi"],
+html[data-theme="dark"] {
     --radius-box: 10px;
-    /* was 8px */
     --radius-field: 8px;
-    /* was 6px */
     --noise: 0;
-    /* was 1; Community look is clean */
 }
 
 /* ensure cards pick up the token over defaults */
@@ -287,4 +296,28 @@ h4,
 h5,
 h6 {
     font-weight: 400 !important;
+}
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    border: var(--border) solid var(--border-color-soft);
+    color: var(--text-12);
+    background: transparent;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    padding: 0px 30px 0px 30px;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--ghost-hover-bg);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.97);
 }
