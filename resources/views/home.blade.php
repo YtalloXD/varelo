@@ -12,6 +12,13 @@
             "What's the latest?",
             "Express yourself...",
             "Thinking time...",
+            "It's your turn now!",
+            "What are your thoughts?",
+            "Decide your future...",
+            "Take your time...",
+            "Be your true mind...",
+            "What the dawg doin'...?",
+            "Explain yourself...",
         ];
         $randomPlaceholder = $placeholders[array_rand($placeholders)];
     @endphp

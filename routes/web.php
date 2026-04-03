@@ -45,6 +45,10 @@ Route::view('/profile','profile')
     ->middleware('auth')
     ->name('profile');
 
+Route::put('/profile/name', [ProfileController::class, 'updateName'])
+    ->middleware('auth')
+    ->name('profile.name.update');
+
 Route::post('/profile/upload', [ProfileController::class, 'upload'])
     ->middleware('auth')
     ->name('profile.upload');
