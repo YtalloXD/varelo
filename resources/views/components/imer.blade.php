@@ -48,7 +48,7 @@
                         </div>
                     @endcan
                 </div>
-                <p class="mt-1">{{ $imer->message }}</p>
+                <p class="mt-1" data-pretext data-pretext-white-space="pre-wrap">{{ $imer->message }}</p>
             </div>
         </div>
     </div>
